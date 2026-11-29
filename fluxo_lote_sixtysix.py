@@ -79,10 +79,23 @@ DEFAULT_MATRIX_ID = "448b5334-3b25-4ed6-9e4d-b6ce9035dd07"
 
 IMAP_HOST = "imap.gmail.com"
 IMAP_PORT = 993
-IMAP_USER = "alissonmedeiroz007@gmail.com"
-IMAP_PASS = "hjcwnqqdfdosykbe"
+IMAP_USER = "alysontrx@gmail.com"
+IMAP_PASS = "mgydujeaasccaxdv"
 DOMINIOS_FILE = BASE_DIR / "config" / "dominios_catchall.txt"
-DEFAULT_DOMAINS = ["destravacreditoquiz.com.br"]
+DEFAULT_DOMAINS = ["sixpay.store"]
+
+# Perfis IMAP por domínio (permite manter a conta antiga como 2ª opção/fallback)
+DOMAIN_IMAP_PROFILES: dict[str, tuple[str, str]] = {
+    "sixpay.store": ("alysontrx@gmail.com", "mgydujeaasccaxdv"),
+    "entatlas.com.br": ("alysontrx@gmail.com", "mgydujeaasccaxdv"),
+    "destravacreditoquiz.com.br": ("alissonmedeiroz007@gmail.com", "hjcwnqqdfdosykbe"),
+}
+
+
+def obter_credenciais_imap(email: str) -> tuple[str, str]:
+    """Retorna (user, password) do Gmail Catch-All correspondente ao domínio do e-mail."""
+    dominio = email.rsplit("@", 1)[-1].strip().lower() if "@" in email else ""
+    return DOMAIN_IMAP_PROFILES.get(dominio, (IMAP_USER, IMAP_PASS))
 
 
 def obter_dominios_catchall() -> list[str]:
@@ -192,11 +205,13 @@ async def processar_uma_conta(
     logger.info("[OPERACAO] Iniciando ciclo 100%% automatizado para: %s", email)
     logger.info("==================================================================")
 
+    imap_user, imap_pass = obter_credenciais_imap(email)
+    logger.info("📬 [IMAP] Caixa receptora para %s: %s", email, imap_user)
     email_verifier = EmailVerifier(
         host=IMAP_HOST,
         port=IMAP_PORT,
-        user=IMAP_USER,
-        password=IMAP_PASS,
+        user=imap_user,
+        password=imap_pass,
     )
 
     custom_token = ""

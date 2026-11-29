@@ -1,0 +1,41 @@
+[
+  {
+    "email": "lucas.silva93@sixpay.store",
+    "password": "SixTest@2026!Dev",
+    "token": "9d3e290a67e11648ef57",
+    "bridge_url": "https://id-preview--72ddd2a2-9616-4928-92bb-95deff55783c.lovable.app/api/public/six-test/v1",
+    "domain": "sixpay.store",
+    "duration_seconds": 71.5,
+    "created_at": "2026-11-28T21:58:59.765797",
+    "status": "online",
+    "latency": 715.0,
+    "is_robot": true,
+    "id": 1
+  },
+  {
+    "email": "felipe.costa92@entatlas.com.br",
+    "password": "SixTest@2026!Dev",
+    "token": "39e96005aec943568997",
+    "bridge_url": "https://id-preview--edca0056-47d7-43ef-b85b-5b33db9b8009.lovable.app/api/public/six-test/v1",
+    "domain": "entatlas.com.br",
+    "duration_seconds": 72.4,
+    "created_at": "2026-11-28T21:57:19.413183",
+    "status": "online",
+    "latency": 724.0,
+    "is_robot": true,
+    "id": 2
+  },
+  {
+    "email": "alisson.mendes91@sixpay.store",
+    "password": "SixTest@2026!Dev",
+    "token": "665dcff8a722e508e17b",
+    "bridge_url": "https://id-preview--1ae36685-e530-4b5c-a0a2-0386acfb0886.lovable.app/api/public/six-test/v1",
+    "domain": "sixpay.store",
+    "duration_seconds": 68.3,
+    "created_at": "2026-11-28T21:48:08.128235",
+    "status": "online",
+    "latency": 683.0,
+    "is_robot": true,
+    "id": 3
+  }
+]

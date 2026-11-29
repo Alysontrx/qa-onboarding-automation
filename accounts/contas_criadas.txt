@@ -40,3 +40,6 @@
 2026-11-22T15:25:10.223543 | bruno.pereira89@destravacreditoquiz.com.br | SixTest@2026!Dev | 896b259e946de8275e4f | https://id-preview--9162af5b-cf22-487a-b778-291b0175d8f0.lovable.app/api/public/six-test/v1 | 143.9s
 2026-11-22T15:28:00.778840 | gustavo.rocha90@destravacreditoquiz.com.br | SixTest@2026!Dev | 6a606c573416a83f4767 | https://id-preview--6dde80c6-a54f-4fe5-bdd4-209b9918cba5.lovable.app/api/public/six-test/v1 | 159.0s
 2026-11-22T20:35:29.233840 | felipe.costa42@destravacreditoquiz.com.br | SixTest@2026!Dev | a62d71841b8b077b9ce8 | https://id-preview--a354a06e-561a-4c50-bf73-89ab3e67ef13.lovable.app/api/public/six-test/v1 | 123.9s
+2026-11-28T21:48:07.416448 | alisson.mendes91@sixpay.store | SixTest@2026!Dev | 665dcff8a722e508e17b | https://id-preview--1ae36685-e530-4b5c-a0a2-0386acfb0886.lovable.app/api/public/six-test/v1 | 68.3s
+2026-11-28T21:57:18.433466 | felipe.costa92@entatlas.com.br | SixTest@2026!Dev | 39e96005aec943568997 | https://id-preview--edca0056-47d7-43ef-b85b-5b33db9b8009.lovable.app/api/public/six-test/v1 | 72.4s
+2026-11-28T21:58:59.047913 | lucas.silva93@sixpay.store | SixTest@2026!Dev | 9d3e290a67e11648ef57 | https://id-preview--72ddd2a2-9616-4928-92bb-95deff55783c.lovable.app/api/public/six-test/v1 | 71.5s

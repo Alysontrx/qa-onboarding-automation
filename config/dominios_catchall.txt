@@ -1,8 +1,10 @@
 # ==============================================================================
-# LISTA DE DOMÍNIOS CATCH-ALL ATIVOS (ROTEAMENTO CIRCULAR / ROUND-ROBIN)
+# LISTA DE DOMÍNIOS CATCH-ALL ATIVOS (ROTEAMENTO CIRCULAR / ROUND-ROBIN 50/50)
 # ==============================================================================
-# ATENÇÃO: Os domínios @emporioburguers.shop e @sixtysix.online foram bloqueados
-# pela Lovable (403 signup_blocked). O domínio @destravacreditoquiz.com.br tem
-# alta reputação (.com.br) e 100% de taxa de aprovação!
-# ==============================================================================
-destravacreditoquiz.com.br
+# Opção principal (painel Cloudflare novo -> alysontrx@gmail.com):
+sixpay.store
+entatlas.com.br
+
+# 2ª opção / fallback (painel Cloudflare antigo -> alissonmedeiroz007@gmail.com):
+# Descomente a linha abaixo apenas se quiser incluir no rodízio/fallback.
+# destravacreditoquiz.com.br

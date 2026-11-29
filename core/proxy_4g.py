@@ -8,7 +8,9 @@ Permite:
 
 from __future__ import annotations
 
+import glob
 import logging
+import os
 import subprocess
 import time
 from pathlib import Path
@@ -29,10 +31,13 @@ def _obter_adb_cmd() -> str:
     for cand in ADB_CANDIDATOS:
         if cand.is_file() and os.access(cand, os.X_OK):
             return str(cand)
+    local_app = os.environ.get("LOCALAPPDATA", "")
+    if local_app:
+        for match in glob.glob(str(Path(local_app) / "Microsoft" / "WinGet" / "Packages" / "Google.PlatformTools*" / "platform-tools" / "adb.exe")):
+            if Path(match).is_file():
+                return match
     return "adb"
 
-
-import os
 
 ADB_BIN = _obter_adb_cmd()
 PROXY_URL = "http://127.0.0.1:8080"
@@ -48,7 +53,7 @@ def garantir_adb_forward(porta: int = 8080) -> bool:
             [ADB_BIN, "forward", f"tcp:{porta}", f"tcp:{porta}"],
             capture_output=True,
             text=True,
-            timeout=5,
+            timeout=15,
         )
         if res.returncode == 0:
             logger.debug("ADB forward tcp:%d tcp:%d garantido.", porta, porta)
@@ -114,7 +119,7 @@ def rotacionar_ip_4g(espera_aviao: float = 4.0, espera_reconectar: float = 6.0) 
         subprocess.run(
             [ADB_BIN, "shell", "cmd", "connectivity", "airplane-mode", "enable"],
             capture_output=True,
-            timeout=5,
+            timeout=15,
         )
         time.sleep(espera_aviao)
 
@@ -122,7 +127,7 @@ def rotacionar_ip_4g(espera_aviao: float = 4.0, espera_reconectar: float = 6.0) 
         subprocess.run(
             [ADB_BIN, "shell", "cmd", "connectivity", "airplane-mode", "disable"],
             capture_output=True,
-            timeout=5,
+            timeout=15,
         )
         time.sleep(espera_reconectar)
 
